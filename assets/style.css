@@ -42,6 +42,11 @@ h1 {
   margin-left: 0px;
 }
 
+.half-br {
+    display: block;
+    height: 0.5em;
+}
+
 /* Navbar */
 
 #navbar {
