@@ -1,0 +1,44 @@
+[
+	{
+		"version": "v3.1-dev2",
+		"blocksc": "v7",
+		"type": "Development",
+		"linux": "https://cmods.nottheogbilly.qzz.io/cmods/releases/v3.1-dev2/install",
+		"windows": "https://cmods.nottheogbilly.qzz.io/cmods/releases/v3.1-dev2/install.exe"
+	},
+	{
+		"version": "v3.1-dev1",
+		"blocksc": "v7",	
+		"type": "Development",
+		"linux": "https://cmods.nottheogbilly.qzz.io/cmods/releases/v3.1-dev1/install",
+		"windows": "https://cmods.nottheogbilly.qzz.io/cmods/releases/v3.1-dev1/install.exe"
+	},
+	{
+		"version": "v3",
+		"blocksc": "v7",
+		"type": "Stable",
+		"linux": "https://cmods.nottheogbilly.qzz.io/cmods/releases/v3/install",
+		"windows": "https://cmods.nottheogbilly.qzz.io/cmods/releases/v3/install.exe"
+	},
+	{
+		"version": "v3-dev1",
+		"blocksc": "v7",
+		"type": "Development",
+		"linux": "https://cmods.nottheogbilly.qzz.io/cmods/releases/v3-dev1/install",
+		"windows": "https://cmods.nottheogbilly.qzz.io/cmods/releases/v3-dev1/install.exe"
+	},
+	{
+		"version": "v2",
+		"blocksc": "v6",
+		"type": "Stable",
+		"linux": "https://cmods.nottheogbilly.qzz.io/cmods/releases/v2/install",
+		"windows": "https://cmods.nottheogbilly.qzz.io/cmods/releases/v2/install.exe"
+	},
+	{
+		"version": "v1",
+		"blocksc": "v5",
+		"type": "Stable",
+		"linux": "https://cmods.nottheogbilly.qzz.io/cmods/releases/v1/install",
+		"windows": "https://cmods.nottheogbilly.qzz.io/cmods/releases/v1/install.exe"
+	}
+]
