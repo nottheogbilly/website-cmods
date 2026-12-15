@@ -14,23 +14,32 @@
 		<meta property="og:image" content="https://cmods.nottheogbilly.qzz.io/favicon.ico">
 	</head>
 	<body>
-    	<script src="/assets/nav.js"></script>
+    	<script defer src="/assets/nav.js"></script>
+    	<script defer src="/assets/dl.js"></script>
 
   		<main class="page-content">
      	   <h1>CMods Downloads</h1>
-     	   <p>Latest v3 [Stable] BlocksC v7</p>
-     	   <p>Latest v3.1-dev1 [Dev] BlocksC v7</p>
+			<p id="latest-stable">How about i just dont load.</p>
+			<p id="latest-dev">How about i just dont load.</p>
      	   <span class="half-br"></span>
-     	   <button onclick='window.location.href = "/releases/v3.zip"'>Stable</button>
-     	   <button onclick='window.location.href = "/releases/v3.1-dev1.zip"'>Dev</button>
-     	   <br>
-     	   <br>
-     	   <h3>Previous Downloads</h3>
-     	   <button onclick='window.location.href = "/releases/v3-dev1.zip"'>v3-dev1 [Dev]</button>
-     	   <br>
-     	   <button onclick='window.location.href = "/releases/v2.zip"'>V2 [Stable]</button>
-     	   <br>
-     	   <button onclick='window.location.href = "/releases/v1.zip"'>V1 [Stable]</button>
+     	   <select id="channel">
+		   		<option value="Stable">Stable</option>
+		   		<option value="Development">Development</option>
+		   </select>
+
+		   <select id="platform">
+               <option value="windows">Windows x64</option>
+               <option value="linux">Linux x64</option>
+           </select>
+
+		   <select id="version"></select>
+
+           <button id="download">Download</button>
+
+           <p id="linux-alternative" hidden>
+			    Alternatively use:
+			    <code id="curl-command"></code>
+			</p>
     	</main>
 	</body>
 </html>
