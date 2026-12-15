@@ -9,10 +9,12 @@ set -eu
 
 VERSION='v3.1-dev2'
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+INITIAL_ARG_COUNT=$#
 GAME_DIR=''
 FORCE_INSTALL=0
 KEEP_PAYLOAD=0
 PAYLOAD=''
+PAYLOAD_URL='https://cmods.nottheogbilly.qzz.io/cmods/releases/v3.1-dev2/cmods'
 
 usage() {
     cat <<EOF
@@ -62,7 +64,22 @@ find_payload() {
     elif [ -f "$SCRIPT_DIR/../../build/cmods" ]; then
         PAYLOAD=$SCRIPT_DIR/../../build/cmods
     else
-        PAYLOAD=''
+        # This branch supports: curl -fsSL .../install.sh | sh
+        # Download the matching CMods binary so a standalone remote script can install.
+        PAYLOAD="${TMPDIR:-/tmp}/cmods-v3.1-dev2.$$"
+        rm -f "$PAYLOAD"
+        if command -v curl >/dev/null 2>&1; then
+            curl -fsSL --retry 2 --connect-timeout 8 --max-time 180 -o "$PAYLOAD" "$PAYLOAD_URL" 2>/dev/null || PAYLOAD=''
+        elif command -v wget >/dev/null 2>&1; then
+            wget -q --tries=2 --timeout=20 -O "$PAYLOAD" "$PAYLOAD_URL" 2>/dev/null || PAYLOAD=''
+        else
+            PAYLOAD=''
+        fi
+        if [ -n "$PAYLOAD" ] && [ -s "$PAYLOAD" ]; then
+            chmod 0755 "$PAYLOAD"
+        else
+            PAYLOAD=''
+        fi
     fi
 }
 
@@ -189,6 +206,37 @@ EOF
     done
 }
 
+prompt_remote_game() {
+    if [ ! -r /dev/tty ] || [ ! -w /dev/tty ]; then
+        return 1
+    fi
+
+    while :; do
+        clear 2>/dev/null >/dev/tty || true
+        cat >/dev/tty <<EOF
+╔══════════════════════════════════════════════════════╗
+║            CMods v3.1-dev2 Linux Installer          ║
+╠══════════════════════════════════════════════════════╣
+║ Enter a directory where blocksC is:                 ║
+║ Example: /home/user/blocksC                         ║
+╚══════════════════════════════════════════════════════╝
+EOF
+        printf 'Enter a directory where blocksC is: ' >/dev/tty
+        entered=
+        IFS= read -r entered </dev/tty || return 1
+        [ -n "$entered" ] || entered='.'
+        game=$(normalize_game_dir "$entered")
+        if valid_game_dir "$game"; then
+            cli_install "$game" >/dev/tty 2>/dev/tty
+            return $?
+        fi
+        printf '\nNo blocksC v7 folder found at: %s\n' "$game" >/dev/tty
+        printf 'Expected: %s/blocksC and %s/assets/\n' "$game" "$game" >/dev/tty
+        printf 'Press Enter to try again... ' >/dev/tty
+        IFS= read -r _ </dev/tty || return 1
+    done
+}
+
 # Parse arguments.
 CLI_MODE=0
 for arg in "$@"; do
@@ -235,9 +283,11 @@ while [ "$#" -gt 0 ]; do
 done
 
 if [ "$FORCE_INSTALL" -eq 1 ] || [ "$CLI_MODE" -eq 1 ]; then
-    cli_install "${GAME_DIR:-.}" 
+    cli_install "${GAME_DIR:-.}"
 else
-    if [ -t 0 ] && [ -t 1 ]; then
+    if [ "${INITIAL_ARG_COUNT:-0}" -eq 0 ] && [ -r /dev/tty ] && [ -w /dev/tty ]; then
+        prompt_remote_game || exit 1
+    elif [ -t 0 ] && [ -t 1 ]; then
         show_tui || exit 1
     else
         cli_install "${GAME_DIR:-.}"
